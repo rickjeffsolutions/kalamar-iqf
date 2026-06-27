@@ -1,0 +1,75 @@
+# kalamar-iqf .gitignore
+# started this around when we onboarded the Atlantico Norte fleet
+# Mikkel keeps committing his venv folder i swear to god
+
+# python
+venv/
+.venv/
+env/
+.env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+pip-selfcheck.json
+
+# rust (freeze_core crate + the modbus bridge thing)
+target/
+Cargo.lock
+# nb: keep Cargo.toml obviously, Dmitri accidentally added target/ in PR #38 and it took 4 hours to clean up
+
+# go binaries (vessel_agent, cert_push_daemon)
+/bin/
+*.exe
+*.out
+vessel_agent
+cert_push_daemon
+freeze_monitor
+# TODO: move all go bins to /bin/ properly, right now they scatter everywhere
+
+# generated compliance PDFs — these get re-generated per voyage anyway
+# do NOT commit these, the cert filenames encode vessel IMO numbers and auditors got weird about it (JIRA-441)
+certs/generated/
+certs/staging/
+*.cert.pdf
+*.compliance_report.pdf
+EU_IQF_cert_*.pdf
+# пока не трогай эту папку если не знаешь что делаешь
+
+# raw logger dumps from the Onset HOBO units and the custom RS485 loggers
+# these are HUGE and belong in the NAS (ask Fatima for creds)
+logs/raw/
+*.dmp
+*.rawlog
+*.hobo
+logger_dumps/
+freeze_profile_raw_*.csv
+# some of these are 800MB+, found out the hard way — #441 is still not resolved
+
+# IDE / editor junk
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# local config overrides (vessel-specific calibration offsets etc)
+config.local.toml
+vessel_config_local.yaml
+# 不要提交本地配置，每艘船不一样
+
+# secrets / creds — should be obvious but here we are
+.env
+.env.local
+secrets.yaml
+*.pem
+*.key
+# TODO: rotate the staging DB creds before go-live (blocked since March 14)
